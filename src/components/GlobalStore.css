@@ -1,0 +1,8 @@
+.global-img{
+    height: 582px;
+    object-fit: contain;
+    cursor: pointer;
+}
+.carousel-wrapper:last-child{
+    margin-bottom: 0;
+}

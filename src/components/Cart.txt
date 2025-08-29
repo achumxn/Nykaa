@@ -1,0 +1,200 @@
+import React from 'react'
+import './Cart.css'
+import empty from '../assets/cart/empty-cart.png'
+import closeimg from '../assets/cart/close.png'
+import product from '../assets/cart/product.jpg'
+import { useStore } from './Context/CartContext'
+
+const Cart = ({ close }) => {
+  const { cart, removeFromCart } = useStore();
+
+  // ✅ calculate total
+  const total = cart.reduce(
+    (sum, item) => sum + (item.price || 0) * (item.quantity || 1),
+    0
+  );
+
+  // ✅ find the max item
+  const maxItem = cart.length
+    ? cart.reduce((prev, curr) => {
+        const prevVal = (prev.price || 0) * (prev.quantity || 1);
+        const currVal = (curr.price || 0) * (curr.quantity || 1);
+        return currVal > prevVal ? curr : prev;
+      }, cart[0])
+    : null;
+
+  return (
+    <div className="rightcart">
+      {/* Header */}
+      <div className="close" onClick={close}>
+        <img src={closeimg} alt="close" />
+        <p>Bag</p>
+      </div>
+
+      {/* ✅ If cart is empty */}
+      {cart.length === 0 ? (
+        <div className="empty-cart">
+          <img src={empty} className="empty-cartimg" alt="empty" />
+          <p>Your shopping bag is empty!</p>
+          <span>
+            Looks like you haven’t added anything to your bag. Let’s change that.
+          </span>
+          <button>Back to shopping</button>
+        </div>
+      ) : (
+        <>
+          {/* ✅ Items in cart */}
+          <div className="items-cart">
+            {cart.map((item, index) => {
+              const isFree = total > 1500 && item.id !== maxItem?.id;
+              const itemPrice = (item.price || 0) * (item.quantity || 1);
+
+              return (
+                <div className="added-item" key={index}>
+                  <img src={item.image || product} alt={item.brand || 'product'} />
+                  <div className="cart-detailss">
+                    <div className="title-descr">
+                      <span className="cart-title">{item.brand || 'Top'}</span>
+                      <span className="cart-item-desc">
+                        {item.description || 'Lorem ipsum dolor sit amet.'}
+                      </span>
+                    </div>
+                    <div className="size-qty">
+                      <div className="size-item">
+                        <p className="size-qty">Size</p>
+                        <p className="value">{item.size || 'M'}</p>
+                        <p className="size-qty">Qty</p>
+                        <p className="value">{item.quantity || 1}</p>
+                      </div>
+                      <span className="cart-item-desc">7 Day Return</span>
+                    </div>
+                  </div>
+
+                  {/* ✅ Price or Free */}
+                  <div className="item-price">
+                    {isFree ? (
+                      <span className="price">
+                        <s>₹{itemPrice}</s> <span className="free">Free</span>
+                      </span>
+                    ) : (
+                      <span className="price">₹{itemPrice}</span>
+                    )}
+                  </div>
+
+                  {/* ✅ Remove button */}
+                  <div
+                    className="close-btn"
+                    onClick={() => removeFromCart(item.id)}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    ✖
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* ✅ Price Summary */}
+          <div className="pay-amount">
+            <p className="amount">Total: </p>
+            <span className="drk-amt">
+              ₹
+              {total > 1500 && maxItem
+                ? maxItem.price * maxItem.quantity
+                : total}
+            </span>
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+export default Cart;
+
+
+
+//Normal Cart
+
+import React from 'react'
+import './Cart.css'
+import empty from '../assets/cart/empty-cart.png'
+import closeimg from '../assets/cart/close.png'
+import product from '../assets/cart/product.jpg'
+import { useStore } from './Context/CartContext'
+
+const Cart = ({close}) => {
+  const { cart, removeFromCart } = useStore(); // ✅ import removeFromCart
+
+  return (
+    <div className="rightcart">
+      {/* Header */}
+      <div className="close" onClick={close}>
+        <img src={closeimg} alt="close" />
+        <p>Bag</p>
+      </div>
+
+      {/* ✅ If cart is empty */}
+      {cart.length === 0 ? (
+        <div className="empty-cart">
+          <img src={empty} className="empty-cartimg" alt="empty" />
+          <p>Your shopping bag is empty!</p>
+          <span>
+            Looks like you haven’t added anything to your bag. Let’s change that.
+          </span>
+          <button>Back to shopping</button>
+        </div>
+      ) : (
+        <>
+          {/* ✅ Items in cart */}
+          <div className="items-cart">
+            {cart.map((item, index) => (
+              <div className="added-item" key={index}>
+                <img src={item.image || product} alt={item.brand || "product"} />
+                <div className="cart-detailss">
+                  <div className="title-descr">
+                    <span className="cart-title">{item.brand || "Top"}</span>
+                    <span className="cart-item-desc">
+                      {item.description || "Lorem ipsum dolor sit amet."}
+                    </span>
+                  </div>
+                  <div className="size-qty">
+                    <div className="size-item">
+                      <p className="size-qty">Size</p>
+                      <p className="value">{item.size || "M"}</p>
+                      <p className="size-qty">Qty</p>
+                      <p className="value">{item.quantity || 1}</p>
+                    </div>
+                    <span className="cart-item-desc">7 Day Return</span>
+                  </div>
+                </div>
+
+                {/* ✅ Remove button */}
+                <div 
+                  className="close-btn" 
+                  onClick={() => removeFromCart(item.id)}
+                  style={{cursor: "pointer"}}
+                >
+                  ✖
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* ✅ Price Summary */}
+          <div className="pay-amount">
+            <p className="amount">
+              You Pay: </p><span className='drk-amt'>₹
+              {cart.reduce(
+                (sum, item) => sum + (item.price || 0) * (item.quantity || 1),
+                0
+              )}
+            </span>
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+export default Cart;

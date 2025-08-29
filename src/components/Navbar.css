@@ -1,0 +1,226 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.black-section {
+    width:94%;
+    height:32px;
+    background:#111314;
+    padding:0 3%;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+}
+
+nav.nav-container {
+    display:flex;
+    flex-direction:column;
+}
+
+.sub-icons {
+    width:14%;
+    height:80%;
+    display:flex;
+    align-items:center;
+}
+
+.downoad {
+    width:55%;
+    height:90%;
+    display:flex;
+    align-items:center;
+    margin:0px 6px;
+}
+
+
+.sub-icons img {
+    object-fit:contain;
+    height:20px;
+    margin-right:8px;
+}
+
+p {
+    font-size:12px;
+    color:#ffffffb8;
+}
+
+.help {
+    display:flex;
+    align-items: center;
+}
+
+.sub-icons p{
+    color: #ffffffb8;
+}
+
+.cat-list a {
+    text-decoration: none;
+    color: #192837;
+    padding: 0px 16px;
+    font-weight: 600;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid transparent; /* Add transparent for smoother transition */
+}
+
+.cat-list a:nth-child(-n+4):hover {
+    border-bottom: 2px solid rgba(166, 28, 84, 1);
+    color: rgba(166, 28, 84, 1);
+}
+
+.cat-list a:nth-child(6):hover{
+    color: rgba(166, 28, 84, 1);
+    border-bottom: 2px solid rgba(166, 28, 84, 1);
+}
+
+.cat-list a:nth-child(5):hover{
+    background: rgb(218, 218, 218);
+}
+
+.page-nav {
+    display:flex;
+    height:64px;
+    width:94%;
+    padding-inline:3%;
+    margin-bottom: 2px;
+}
+
+.nykaa-logo {align-content:center}
+
+.cat-list {
+    display:flex;
+    margin-left:48px;
+    width: 45%;
+}
+
+.right-nav {
+    /* background:lightblue; */
+    height:100%;
+    width:50%;
+    align-content:center;
+}
+
+.custom-input {
+    background:#f3f4f5;
+    width:44%;
+    padding:5px 16px;
+    border-bottom:2px solid rgba(0, 19, 37, 0.16);
+    display:flex;
+}
+
+.custom-input:hover{
+    border-bottom: 2px solid rgba(166, 28, 84, 1);
+}
+
+.input-container {
+    display:flex;
+    width: 100%;
+}
+
+.input-container-inner {
+    display:flex;
+    width:100%;
+}
+
+.icn{
+    align-content:center;
+}
+
+.icn img{
+   height:16px;
+    margin-right:12px;
+    object-fit: contain;
+}
+
+.camera-icn{
+    align-content:center;
+}
+
+.camera-icn img{
+    height:19px;
+    object-fit:contain;
+}
+
+.search{
+    width:100%;
+    height:30px;
+    margin-right:20px;
+    border:none;
+    outline:none;
+    background:#f3f4f5;
+    flex:1;
+}
+
+.search::placeholder{
+    font-size:16px;
+    color:rgba(0, 19, 37, 0.64);    
+}
+.input-container-inner hr{
+    margin-right: 12px;
+}
+
+.right-nav {
+    display:flex;
+    align-items:center;
+}
+
+.cart-list-ac {
+    width:56%;
+    height:100%;
+    display:flex;
+    align-items:center;
+}
+
+.usr-itm {
+    width:100%;
+    height:100%;
+    align-content:center;
+    cursor: pointer;
+}
+
+.icon-name {
+    /* width: 33.3%; */
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:5px;
+}
+
+.icon-name img{height:24px;object-fit:contain}
+
+.icon-name span{
+    color:#192837;
+    font-weight:600;
+}
+
+.usr-itm {
+    position:relative;
+}
+
+.cart-len {
+    position:absolute;
+    top:27%;
+    left:58%;
+    background:#A61C54;
+    font-size:14px;
+    font-weight:400;
+    border-radius:50%;
+    height:16px;
+    width:16px;
+    text-align:center;
+    color:white;
+}
+
+nav.nav-container {
+    display: flex;
+    flex-direction: column;
+    position: fixed;   
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;     
+    background: #fff; 
+}

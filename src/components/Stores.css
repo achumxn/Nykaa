@@ -1,0 +1,21 @@
+.store-cards{
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* background-color: yellow; */
+}
+.store-cards span{
+    width: 100%;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600;
+    padding-top: 4px;
+}
+.stores-sec{
+    padding-bottom: 24px;
+}
+
+.store-cards {
+    cursor:pointer;
+}

@@ -1,0 +1,59 @@
+.carousel-wrapper {
+  width: 94%;
+  margin-inline: 48px;
+  padding-block: 15px;
+  position: relative;
+}
+
+/* Image styling */
+.carousel-image {
+  height: 164px;
+  object-fit: contain;
+  width: 100%;
+  display: block;
+  margin: auto;
+  cursor: pointer;
+}
+
+/* Common arrow styles */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: white;
+  /* border: 2px solid #ccc; */
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  cursor: pointer;
+  z-index: 2;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 50%;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Left arrow */
+.carousel-arrow.left {
+  left: -40px;
+  background-image: url("../assets/scroll1/left-arrow.svg");
+  background-size: cover;
+}
+
+/* Right arrow */
+.carousel-arrow.right {
+  right: -40px;
+  background-image: url("../assets/scroll1/rgt-arrow.svg");
+  background-size: cover;
+}
+
+.slick-slide:active {
+    outline:none !important;
+    border: none !important;
+}
+
+
+.slick-slide.slick-active > div > div {
+    outline: none !important;
+    border: none !important;
+}

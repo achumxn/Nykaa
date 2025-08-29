@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+img.deals-image {
+    height:435px;
+    cursor: pointer;
+}
+
+.sec-heading {
+    display:flex;
+    flex-direction:column;
+    font-weight:600;
+    font-size:14px;
+    width:94%;
+    margin-inline:auto;
+}
+
+span.caps {
+    padding-top:32px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif !important;
+
+}
+
+span.nrml-heading {
+    padding-top:16px;
+    font-size:24px;
+    font-family: "Inter", sans-serif !important;
+}

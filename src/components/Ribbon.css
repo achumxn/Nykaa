@@ -1,0 +1,24 @@
+.ribbon-image img:hover {
+    box-shadow: rgba(0, 0, 0, 0.22) 0px 1px 12px 0px;
+}
+
+.ribbon-container {
+    padding: 5px 0px;
+    margin-bottom: 16px;
+    display: flex;
+}
+.ribbon-image {
+    
+    width: 75%;
+    margin-inline: auto;
+    padding: 10px;
+}
+
+.ribbon-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    display: block;
+    transition: box-shadow 0.3s ease;
+    cursor: pointer;
+}

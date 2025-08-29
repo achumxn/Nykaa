@@ -1,0 +1,20 @@
+.luxe-container {
+    width: 100%;
+    min-height: 100vh;
+    background: #310914;
+    cursor: pointer;
+}
+
+.image-grid {
+    width: 91%;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* 4 columns */
+}
+
+.image-grid img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
